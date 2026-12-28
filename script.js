@@ -12,27 +12,23 @@ links.addEventListener("click", (e) => {
   }
 });
 
-// Hero clip sound toggle
+// Hero clip: nothing downloads until the visitor presses play
 const heroVideo = document.querySelector(".phone video");
-const soundBtn = document.querySelector(".phone__sound");
-soundBtn.addEventListener("click", () => {
-  heroVideo.muted = !heroVideo.muted;
-  if (!heroVideo.muted) heroVideo.play();
-  soundBtn.textContent = heroVideo.muted ? "🔇" : "🔊";
-  soundBtn.setAttribute("aria-label", heroVideo.muted ? "Unmute clip" : "Mute clip");
-});
+const playBtn = document.querySelector(".phone__play");
+if (heroVideo && playBtn) {
+  playBtn.addEventListener("click", () => {
+    playBtn.hidden = true;
+    heroVideo.controls = true;
+    heroVideo.play();
+    heroVideo.focus();
+  });
+}
 
 // Only one clip plays at a time
 const videos = document.querySelectorAll("video");
 videos.forEach((v) => {
   v.addEventListener("play", () => {
-    videos.forEach((other) => {
-      if (other !== v && !other.paused && !(other === heroVideo && other.muted)) other.pause();
-    });
-    if (v !== heroVideo && !heroVideo.muted) {
-      heroVideo.muted = true;
-      soundBtn.textContent = "🔇";
-    }
+    videos.forEach((other) => { if (other !== v) other.pause(); });
   });
 });
 
