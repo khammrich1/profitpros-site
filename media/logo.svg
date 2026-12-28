@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 116 116" width="512" height="512">
+  <rect x="-8" y="-8" width="116" height="116" fill="#0a0a0b"/><defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3dff6a"/>
+      <stop offset="1" stop-color="#00b52c"/>
+    </linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#b9bec4"/>
+    </linearGradient>
+  </defs>
+  <g transform="skewX(-6) translate(6 0)">
+    <path fill="url(#g)" fill-rule="evenodd" d="M16 6H48A19 19 0 0 1 48 44H33V64H16Z M33 20H46A5 5 0 0 1 46 30H33Z"/>
+    <path fill="url(#g)" fill-rule="evenodd" stroke="#0d0d0d" stroke-width="3" d="M42 34H74A19 19 0 0 1 74 72H59V95H42Z M59 48H72A5 5 0 0 1 72 58H59Z"/>
+  </g>
+  <polyline points="6,88 30,58 41,72 66,34" fill="none" stroke="#0d0d0d" stroke-width="11" stroke-linejoin="miter" stroke-linecap="round"/>
+  <polygon points="74,22 72.5,40 58.5,30.5" fill="#0d0d0d" stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round"/>
+  <polyline points="6,88 30,58 41,72 66,34" fill="none" stroke="url(#s)" stroke-width="6" stroke-linejoin="miter" stroke-linecap="round"/>
+  <polygon points="74,22 72.5,40 58.5,30.5" fill="url(#s)"/>
+</svg>
