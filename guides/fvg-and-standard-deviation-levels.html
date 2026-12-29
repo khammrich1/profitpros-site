@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=3">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://profitpros.trade/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://profitpros.trade/guides/"}, {"@type": "ListItem", "position": 3, "name": "FVGs and standard deviation levels", "item": "https://profitpros.trade/guides/fvg-and-standard-deviation-levels"}]}</script>
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "FVGs and standard deviation levels", "description": "What fair value gaps and standard deviation levels are, and why waiting for the retest and reaction matters in NQ futures.", "url": "https://profitpros.trade/guides/fvg-and-standard-deviation-levels", "mainEntityOfPage": "https://profitpros.trade/guides/fvg-and-standard-deviation-levels", "image": "https://profitpros.trade/media/rate-your-trading.jpg", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Organization", "@id": "https://profitpros.trade/#org", "name": "Profit Pros", "url": "https://profitpros.trade/", "logo": "https://profitpros.trade/media/logo.svg"}, "publisher": {"@id": "https://profitpros.trade/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://profitpros.trade/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://profitpros.trade/guides/"}, {"@type": "ListItem", "position": 3, "name": "FVGs and standard deviation levels", "item": "https://profitpros.trade/guides/fvg-and-standard-deviation-levels"}]}]}</script>
 </head>
 <body>
   <header class="nav" id="top">
@@ -47,27 +47,47 @@
       <h1>FVGs and standard deviation levels</h1>
       <p class="lead">Fair value gaps and standard deviation projections, and why you wait for the retest and reaction.</p>
       <p class="risk-inline">Futures trading involves substantial risk of loss and is not suitable for every investor. Examples on this page are hypothetical and for education only. They are not trade recommendations. See the full <a href="#disclaimer">risk disclosure</a>.</p>
-<p>Both of these tools do the same job: they tell you where to pay attention. Neither one is a reason to enter on its own.</p>
+<p>Standard deviation levels are the main framework in my model. They tell me <strong>where</strong> to trade. Fair value gaps add confluence at those levels. Neither one is a reason to enter on its own.</p>
 <h2>What is a fair value gap?</h2>
 <p>A fair value gap (FVG) is a three-candle pattern left behind by a fast move. In a bullish gap, the low of the third candle sits above the high of the first. In a bearish gap, the high of the third candle sits below the low of the first. The space between is where price moved too quickly to trade both ways.</p>
 <h2>Stop buying every FVG you see</h2>
-<p>On a low timeframe there are gaps everywhere, and plenty of them fail. A gap deserves more attention when it:</p>
-<ul>
-<li>agrees with your higher-timeframe bias</li>
-<li>sits at a level you had already marked</li>
-<li>came from a strong move, not a slow drift</li>
-</ul>
+<p>There are gaps everywhere, and plenty of them fail. I mark bullish and bearish gaps on the 5-minute chart and look for the ones that line up with my standard deviation levels. A gap on its own isn't a trade.</p>
 <h2>What are standard deviation levels?</h2>
-<p>Standard deviation levels measure how far price has stretched from a reference point. They mark areas where a move may be extended, which makes them useful for planning targets and spotting where a reaction could happen. Price can still trade straight through them.</p>
+<p>In my model, one standard deviation (1 SD) is the distance between the high and low of a set morning range. I project multiples of that distance above the high and below the low. This is a price projection, not the standard deviation formula from statistics. Price can trade straight through any level.</p>
 <h2>How I mark mine</h2>
-<p>I start with the 6:00 to 9:00 am ET session (3:00 to 6:00 am Pacific) and mark three prices:</p>
-<ul>
-<li><strong>Session high</strong></li>
-<li><strong>Session low</strong></li>
-<li><strong>Midpoint, or equilibrium (EQ):</strong> halfway between the high and the low</li>
-</ul>
-<p>For example, if the session high is 20,100 and the low is 20,000, the EQ is 20,050. From that range I project the standard deviation levels.</p>
-<aside class="draft-note"><strong>Kyle, to review:</strong> Which levels do you project (your answer was blank after "project SD levels at")? Once I have them I can finish the example with real numbers.</aside>
+<p>Every morning I use the 3:00 to 6:00 am Pacific range (6:00 to 9:00 am ET).</p>
+<ol>
+<li>Mark the high and the low. The distance between them is 1 SD.</li>
+<li>Inside the range, mark the 75%, equilibrium (50%) and 25% levels, plus the 3:00 am Pacific opening price.</li>
+<li>Project the SD multiples above the high and below the low.</li>
+</ol>
+<h2>A worked example</h2>
+<p>Say the range high is 20,100 and the low is 20,000. That makes 1 SD 100 points. Inside the range, 75% is 20,075, equilibrium is 20,050 and 25% is 20,025. The projections are:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>SD multiple</th><th>Above the high</th><th>Below the low</th></tr></thead>
+<tbody>
+<tr><td>±0.1</td><td>20,110</td><td>19,990</td></tr>
+<tr><td>±0.33</td><td>20,133</td><td>19,967</td></tr>
+<tr><td>±0.5</td><td>20,150</td><td>19,950</td></tr>
+<tr><td>±0.66</td><td>20,166</td><td>19,934</td></tr>
+<tr><td>±1</td><td>20,200</td><td>19,900</td></tr>
+<tr><td>±1.33</td><td>20,233</td><td>19,867</td></tr>
+<tr><td>±1.66</td><td>20,266</td><td>19,834</td></tr>
+<tr><td>±2</td><td>20,300</td><td>19,800</td></tr>
+<tr><td>±2.25</td><td>20,325</td><td>19,775</td></tr>
+<tr><td>±2.33</td><td>20,333</td><td>19,767</td></tr>
+<tr><td>±2.5</td><td>20,350</td><td>19,750</td></tr>
+<tr><td>±2.66</td><td>20,366</td><td>19,734</td></tr>
+<tr><td>±2.75</td><td>20,375</td><td>19,725</td></tr>
+<tr><td>±3</td><td>20,400</td><td>19,700</td></tr>
+<tr><td>±3.25</td><td>20,425</td><td>19,675</td></tr>
+<tr><td>±3.33</td><td>20,433</td><td>19,667</td></tr>
+<tr><td>±3.5</td><td>20,450</td><td>19,650</td></tr>
+<tr><td>±3.66</td><td>20,466</td><td>19,634</td></tr>
+<tr><td>±3.75</td><td>20,475</td><td>19,625</td></tr>
+<tr><td>±4</td><td>20,500</td><td>19,600</td></tr>
+</tbody></table></div>
+<p class="muted">Hypothetical prices, chosen to keep the math simple.</p>
 <h2>Wait for the retest and the reaction</h2>
 <ol>
 <li>Mark the level or gap before price gets there.</li>
@@ -77,7 +97,7 @@
 </ol>
 <p>If there is no reaction, there is no trade.</p>
 <h2>Quick checklist</h2>
-<ul class="checks"><li>Is the gap in line with my bias?</li><li>Does it line up with another level?</li><li>Has price retested it?</li><li>Did I see a reaction, or am I hoping for one?</li></ul>
+<ul class="checks"><li>Are the range high, low and SD levels marked?</li><li>Does the 5-minute gap line up with an SD level?</li><li>Has price retested it?</li><li>Did I see a reaction, or am I hoping for one?</li></ul>
       <div class="article__cta">
         <h2>Work on this with us</h2>
         <p>Try Profit Pros free for 7 days: daily levels, live trade talk, and weekly charting.</p>

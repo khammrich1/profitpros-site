@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Futures Trade Management: Stops, Sizing, Partials | Profit Pros</title>
-  <meta name="description" content="How to plan stop placement, contract sizing, partials and a daily loss limit for MNQ, NQ, MES and ES futures trades.">
+  <title>Futures Trade Management: Stops, Sizing, Targets | Profit Pros</title>
+  <meta name="description" content="How to plan stop placement, contract sizing, profit targets and a daily loss limit for MNQ, NQ, MES and ES futures trades.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Futures Trade Management: Stops, Sizing, Partials | Profit Pros">
-  <meta property="og:description" content="How to plan stop placement, contract sizing, partials and a daily loss limit for MNQ, NQ, MES and ES futures trades.">
+  <meta property="og:title" content="Futures Trade Management: Stops, Sizing, Targets | Profit Pros">
+  <meta property="og:description" content="How to plan stop placement, contract sizing, profit targets and a daily loss limit for MNQ, NQ, MES and ES futures trades.">
   <meta property="og:url" content="https://profitpros.trade/guides/trade-management">
   <meta property="og:image" content="https://profitpros.trade/media/rate-your-trading.jpg">
   <link rel="canonical" href="https://profitpros.trade/guides/trade-management">
@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=3">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://profitpros.trade/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://profitpros.trade/guides/"}, {"@type": "ListItem", "position": 3, "name": "Trade management", "item": "https://profitpros.trade/guides/trade-management"}]}</script>
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Trade management", "description": "How to plan stop placement, contract sizing, profit targets and a daily loss limit for MNQ, NQ, MES and ES futures trades.", "url": "https://profitpros.trade/guides/trade-management", "mainEntityOfPage": "https://profitpros.trade/guides/trade-management", "image": "https://profitpros.trade/media/rate-your-trading.jpg", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Organization", "@id": "https://profitpros.trade/#org", "name": "Profit Pros", "url": "https://profitpros.trade/", "logo": "https://profitpros.trade/media/logo.svg"}, "publisher": {"@id": "https://profitpros.trade/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://profitpros.trade/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://profitpros.trade/guides/"}, {"@type": "ListItem", "position": 3, "name": "Trade management", "item": "https://profitpros.trade/guides/trade-management"}]}]}</script>
 </head>
 <body>
   <header class="nav" id="top">
@@ -45,22 +45,39 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>Trade management</span></nav>
       <p class="eyebrow">Guide 05</p>
       <h1>Trade management</h1>
-      <p class="lead">Stop placement, contract sizing, planned partials, and a daily loss limit you actually keep.</p>
+      <p class="lead">Stop placement, contract sizing, planned profit targets, and a daily loss limit you actually keep.</p>
       <p class="risk-inline">Futures trading involves substantial risk of loss and is not suitable for every investor. Examples on this page are hypothetical and for education only. They are not trade recommendations. See the full <a href="#disclaimer">risk disclosure</a>.</p>
 <p>You don't control where price goes. You control how much you risk, where you get out, and when you stop for the day.</p>
 <h2>Put the stop where the idea is wrong</h2>
 <p>Your stop belongs at the price that proves the setup failed, and it gets set before you enter. If that stop is too wide for your risk, trade smaller or skip it. Don't squeeze the stop to fit the size you want.</p>
+<ul>
+<li><strong>Long:</strong> my stop goes below the previous level.</li>
+<li><strong>Short:</strong> my stop goes above the previous level.</li>
+</ul>
 <h2>Size from the stop</h2>
-<p>Work it out in this order:</p>
+<p>I size from dollar risk and the distance to the stop, not a fixed number of contracts:</p>
 <p class="formula">Contracts = dollar risk ÷ (stop in points × dollars per point)</p>
 <p>Say your maximum risk on a trade is $60 and the setup needs a 15-point stop. On MNQ that is 15 × $2 = $30 per contract, so two contracts. On NQ the same stop is $300 per contract, so the trade doesn't fit. Commissions, fees and slippage add to the loss, and a stop order can fill at a worse price than you set.</p>
-<h2>Plan your partials</h2>
-<p>If you take partial profits, decide where before you enter. Taking some off can make a trade easier to hold, but it also shrinks your winners. Test your plan and follow it the same way each time.</p>
+<h2>Take profit level to level</h2>
+<ul>
+<li><strong>Take profit 1 (TP1):</strong> the next level in the direction of the trade.</li>
+<li><strong>Take profit 2 (TP2):</strong> the level right after TP1.</li>
+</ul>
+<p>Decide how much comes off at each one before you enter.</p>
+<h2>A hypothetical long, start to finish</h2>
+<p>This uses the levels from the <a href="/guides/fvg-and-standard-deviation-levels">standard deviation example</a>, where 1 SD is 100 points.</p>
+<ul>
+<li><strong>Setup:</strong> price breaks above 20,166 (+0.66), then comes back to retest it.</li>
+<li><strong>Entry:</strong> 20,166, if the level holds.</li>
+<li><strong>Stop:</strong> 20,148, just below the previous level at 20,150 (+0.5). That is 18 points.</li>
+<li><strong>TP1:</strong> 20,200 (+1). <strong>TP2:</strong> 20,233 (+1.33).</li>
+<li><strong>Size:</strong> 18 points on MNQ is $36 per contract. With a $60 maximum risk, that is one contract.</li>
+</ul>
+<p>If the level fails, the planned loss is $36 plus fees, and slippage can make it larger. The levels aren't evenly spaced, so compare the distance to your stop with the distance to TP1 before you enter.</p>
 <h2>Set a daily loss limit you actually keep</h2>
 <p>Pick the number before the session. When you hit it, you are done. A limit you move when you are down isn't a limit. If your platform can lock you out, turn that on.</p>
-<aside class="draft-note"><strong>Kyle, to review:</strong> Do you want to share your own rules here, such as max trades per session, where you take partials, or when you move a stop? I haven't guessed any of them.</aside>
 <h2>Quick checklist</h2>
-<ul class="checks"><li>Stop set before entry.</li><li>Size worked out from the stop.</li><li>Partials planned, not improvised.</li><li>Daily loss limit written down.</li></ul>
+<ul class="checks"><li>Stop set before entry.</li><li>Size worked out from the stop.</li><li>TP1 and TP2 marked before entry.</li><li>Daily loss limit written down.</li></ul>
       <div class="article__cta">
         <h2>Work on this with us</h2>
         <p>Try Profit Pros free for 7 days: daily levels, live trade talk, and weekly charting.</p>

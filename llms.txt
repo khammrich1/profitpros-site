@@ -1,0 +1,26 @@
+# Profit Pros
+
+> Profit Pros is a futures day trading education community on Discord, run by Kyle (Beer Pirate). It covers MNQ, NQ, MES and ES futures.
+
+Risk disclosure: Futures trading involves substantial risk of loss and is not suitable for every investor. You can lose more than your initial deposit. Past performance, whether actual or hypothetical, does not guarantee future results. Profit Pros provides educational content only, not investment, financial, legal, or tax advice. It does not give signals and is not a registered investment adviser, commodity trading advisor, or broker. Examples in the guides are hypothetical.
+
+## Main pages
+
+- [Home](https://profitpros.trade/): live schedule, clips, member stories, FAQ and ways to join
+- [1:1 mentorship](https://profitpros.trade/mentorship): weekly one-on-one trade review with Kyle and what it includes
+- [Guides](https://profitpros.trade/guides/): all six free guides
+
+## Guides
+
+- [Futures foundations](https://profitpros.trade/guides/futures-foundations): Contract specs for MNQ, NQ, MES and ES, tick values, margin, sessions, and rollover.
+- [Price action and bias](https://profitpros.trade/guides/price-action-and-bias): Higher-timeframe bias, market structure, and liquidity: where stops sit and why price runs them.
+- [FVGs and standard deviation levels](https://profitpros.trade/guides/fvg-and-standard-deviation-levels): Fair value gaps and standard deviation projections, and why you wait for the retest and reaction.
+- [Entries and confirmation](https://profitpros.trade/guides/entries-and-confirmation): Break and retest, liquidity sweeps, and the confirmation that separates a setup from a guess.
+- [Trade management](https://profitpros.trade/guides/trade-management): Stop placement, contract sizing, planned profit targets, and a daily loss limit you actually keep.
+- [Discipline and review](https://profitpros.trade/guides/discipline-and-review): FOMO, revenge trading, and boredom trades, and a journaling routine to catch them.
+
+## Join
+
+- [7-day free trial on Discord](https://discord.gg/2uWj5e3vKF): everything in VIP for 7 days
+- [VIP membership](https://whop.com/profit-pros-day-trading/): group membership
+- [Apply for mentorship](https://whop.com/beerpirate/beer-pirate-trades/)

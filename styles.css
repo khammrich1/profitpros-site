@@ -362,4 +362,3 @@ p { margin: 0 0 1em; }
 .modules--guides { grid-template-columns: 1fr; margin-top: 2rem; }
 .modules--guides h2 { font-size: 1.15rem; margin: .6rem 0 .4rem; }
 .module h3 a:hover { color: var(--accent); }
-.draft-note { background: #3a2f00; border: 1px dashed #e0b400; color: #ffe9a0; border-radius: 10px; padding: 14px 16px; margin: 1.5rem 0; font-size: .9rem; }
