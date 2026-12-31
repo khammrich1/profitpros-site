@@ -76,3 +76,16 @@ if (storiesToggle) {
   const note = document.querySelector(".tz-note");
   if (note) { note.textContent = "Your local times are shown under each session."; note.hidden = false; }
 })();
+
+// GA4: begin_checkout when a visitor clicks through to Whop.
+// No value is sent because VIP and mentorship prices aren't published on this site.
+const whopProducts = {
+  "/profit-pros-day-trading": { item_id: "vip", item_name: "Profit Pros VIP" },
+  "/beerpirate/beer-pirate-trades": { item_id: "mentorship", item_name: "1:1 mentorship" },
+};
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="https://whop.com/"]');
+  if (!link || typeof gtag !== "function") return;
+  const item = whopProducts[link.pathname.replace(/\/$/, "")];
+  gtag("event", "begin_checkout", { currency: "USD", items: item ? [item] : [] });
+});
