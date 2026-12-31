@@ -77,15 +77,138 @@ if (storiesToggle) {
   if (note) { note.textContent = "Your local times are shown under each session."; note.hidden = false; }
 })();
 
-// GA4: begin_checkout when a visitor clicks through to Whop.
-// No value is sent because VIP and mentorship prices aren't published on this site.
-const whopProducts = {
-  "/profit-pros-day-trading": { item_id: "vip", item_name: "Profit Pros VIP" },
-  "/beerpirate/beer-pirate-trades": { item_id: "mentorship", item_name: "1:1 mentorship" },
-};
-document.addEventListener("click", (e) => {
-  const link = e.target.closest('a[href^="https://whop.com/"]');
-  if (!link || typeof gtag !== "function") return;
-  const item = whopProducts[link.pathname.replace(/\/$/, "")];
-  gtag("event", "begin_checkout", { currency: "USD", items: item ? [item] : [] });
-});
+// GA4 conversion events. Never send names, emails, phone numbers, or form values.
+(function trackGa4Conversions() {
+  const checkoutProducts = {
+    "whop.com/profit-pros-day-trading": {
+      item_id: "profit_pros_vip",
+      item_name: "Profit Pros VIP",
+      price: 45,
+    },
+    "whop.com/beerpirate/beer-pirate-trades": {
+      item_id: "mentorship",
+      item_name: "1:1 mentorship",
+      price: 100,
+    },
+  };
+
+  function sendEvent(name, params, onDone) {
+    if (typeof gtag !== "function") {
+      if (onDone) onDone();
+      return;
+    }
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      if (onDone) onDone();
+    };
+    gtag("event", name, Object.assign({}, params, {
+      transport_type: "beacon",
+      event_callback: done,
+      event_timeout: 1500,
+    }));
+    if (onDone) setTimeout(done, 1600);
+  }
+
+  function hostPath(url) {
+    return (url.hostname.replace(/^www\./, "") + url.pathname).replace(/\/+$/, "");
+  }
+
+  function isDiscordInvite(url) {
+    const host = url.hostname.replace(/^www\./, "");
+    if (host === "discord.gg") return true;
+    return (host === "discord.com" || host === "discordapp.com") && url.pathname.indexOf("/invite/") === 0;
+  }
+
+  function isCheckoutLink(url) {
+    const host = url.hostname.replace(/^www\./, "");
+    return host === "whop.com" || host.endsWith(".whop.com")
+      || host === "checkout.stripe.com" || host === "buy.stripe.com"
+      || host === "paypal.com" || host.endsWith(".paypal.com");
+  }
+
+  function checkoutParams(url) {
+    const product = checkoutProducts[hostPath(url)];
+    const params = { currency: "USD", items: [] };
+    if (product) {
+      params.item_name = product.item_name;
+      params.value = product.price;
+      params.items = [{
+        item_id: product.item_id,
+        item_name: product.item_name,
+        price: product.price,
+        quantity: 1,
+      }];
+    } else {
+      params.item_name = "Checkout";
+    }
+    return params;
+  }
+
+  function formKind(form) {
+    const haystack = [
+      form.id,
+      form.getAttribute("name"),
+      form.getAttribute("action"),
+      form.getAttribute("data-ga-event"),
+      form.className,
+    ].join(" ").toLowerCase();
+    if (form.matches("[data-ga-event='generate_lead']") || /\bcontact\b/.test(haystack)) return "generate_lead";
+    if (form.matches("[data-ga-event='sign_up']") || /newsletter|waitlist|sign[\s_-]?up/.test(haystack)) return "sign_up";
+    return null;
+  }
+
+  function handleLinkEvent(e) {
+    if (e.defaultPrevented) return;
+    if (e.type === "auxclick" && e.button !== 1) return;
+    const link = e.target.closest && e.target.closest("a[href]");
+    if (!link) return;
+
+    const rawHref = link.getAttribute("href") || "";
+    if (/^tel:/i.test(rawHref)) {
+      sendEvent("phone_click", {});
+      return;
+    }
+
+    let url;
+    try {
+      url = new URL(link.href, window.location.href);
+    } catch (err) {
+      return;
+    }
+
+    let eventName = null;
+    let params = {};
+    if (isDiscordInvite(url)) {
+      eventName = "sign_up";
+      params = { method: "discord" };
+    } else if (isCheckoutLink(url)) {
+      eventName = "begin_checkout";
+      params = checkoutParams(url);
+    }
+    if (!eventName) return;
+
+    const opensElsewhere = link.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1;
+    if (opensElsewhere) {
+      sendEvent(eventName, params);
+      return;
+    }
+
+    e.preventDefault();
+    sendEvent(eventName, params, () => {
+      window.location.href = link.href;
+    });
+  }
+
+  document.addEventListener("click", handleLinkEvent, true);
+  document.addEventListener("auxclick", handleLinkEvent, true);
+
+  document.addEventListener("submit", (e) => {
+    const form = e.target;
+    if (!(form instanceof HTMLFormElement) || e.defaultPrevented) return;
+    const kind = formKind(form);
+    if (!kind) return;
+    sendEvent(kind, { method: kind === "generate_lead" ? "contact_form" : "form" });
+  }, true);
+})();
