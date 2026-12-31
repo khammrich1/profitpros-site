@@ -1,5 +1,7 @@
 // GA4 conversion events: checkout-link intent, not payment completion.
 // Never pass visitor-supplied text, link URLs, phone numbers or form fields.
+// Values are public advertised USD prices as of Dec 31, 2026 (subscription: first month);
+// update if Whop prices change. These are checkout estimates, not purchase revenue.
 (() => {
   "use strict";
   const products = {
@@ -10,15 +12,18 @@
     },
     "/beerpirate/beer-pirate-trades": {
       "item_id": "beerpirate_mentorship",
-      "item_name": "BeerPirate Trades Mentorship"
+      "item_name": "BeerPirate Trades Mentorship",
+      "price": 100
     },
     "/profit-pros-day-trading": {
       "item_id": "profit_pros_vip",
-      "item_name": "Profit Pros VIP"
+      "item_name": "Profit Pros VIP",
+      "price": 45
     },
     "/profit-pros-day-trading/profit-pros-day-trading": {
       "item_id": "profit_pros_vip",
-      "item_name": "Profit Pros VIP"
+      "item_name": "Profit Pros VIP",
+      "price": 45
     }
   };
 
